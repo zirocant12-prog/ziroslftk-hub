@@ -1,6 +1,47 @@
-from flask import Flask, render_template_string
+import json
+import os
+from flask import Flask, jsonify, render_template_string, request
 
 app = Flask(__name__)
+
+NOTE_FILE = "note_data.json"
+DEFAULT_NOTE = "4am grind • tara rank"
+NOTE_PIN = "ziro4am"  # Palitan mo ito ng sarili mong secret PIN
+
+
+def read_shared_note() -> str:
+    if os.path.exists(NOTE_FILE):
+        try:
+            with open(NOTE_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                note = str(data.get("note", "")).strip()
+                if note:
+                    return note[:65]
+        except Exception:
+            pass
+    return DEFAULT_NOTE
+
+
+def write_shared_note(new_note: str) -> str:
+    cleaned = new_note.strip()[:65] or DEFAULT_NOTE
+    with open(NOTE_FILE, "w", encoding="utf-8") as f:
+        json.dump({"note": cleaned}, f, ensure_ascii=False)
+    return cleaned
+
+
+@app.route("/note", methods=["GET", "POST"])
+def shared_note():
+    if request.method == "GET":
+        return jsonify({"note": read_shared_note()})
+
+    payload = request.get_json(silent=True) or {}
+    pin = str(payload.get("pin", "")).strip()
+    if pin != NOTE_PIN:
+        return jsonify({"ok": False, "error": "Wrong PIN"}), 403
+
+    saved = write_shared_note(str(payload.get("note", "")))
+    return jsonify({"ok": True, "note": saved})
+
 
 HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="en">
@@ -31,10 +72,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
         0 18px 40px -16px rgba(0, 0, 0, 0.35),
         0 4px 14px -2px rgba(0, 0, 0, 0.14),
         inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
-      --shadow-float:
-        0 26px 56px -14px rgba(0, 0, 0, 0.42),
-        0 10px 22px -6px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 0 rgba(255, 255, 255, 1);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --spring-pop: cubic-bezier(0.22, 1.3, 0.36, 1);
     }
@@ -155,7 +192,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      max-width: 280px;
+      max-width: 290px;
       padding: 8px 14px;
       border-radius: 999px;
       background: #0a0e17;
@@ -883,7 +920,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-size: 13px;
       font-weight: 600;
       color: var(--ink-primary);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       outline: none;
     }
 
@@ -913,7 +950,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-size: 12px;
       line-height: 1.45;
       color: var(--ink-secondary);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .platform-list {
@@ -1079,11 +1116,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
             class="thought-bubble-btn"
             id="thoughtBubbleBtn"
             type="button"
-            title="Tap to update your note"
+            title="Tap to update note for everyone"
             onclick="openNoteModal()"
           >
             <span class="thought-emote" aria-hidden="true">💭</span>
-            <span class="thought-text" id="thoughtBubbleText">4am grind • tap to update note</span>
+            <span class="thought-text" id="thoughtBubbleText">{{ current_note }}</span>
           </button>
           <div class="thought-puffs" aria-hidden="true">
             <span class="puff-big"></span>
@@ -1184,14 +1221,15 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <footer class="foot">Constructions Boys • @ziroslftk</footer>
   </main>
 
-  <!-- Note Editor Modal -->
+  <!-- Shared Note Editor Modal -->
   <div class="modal-backdrop" id="noteModal" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <div class="modal-handle" style="margin-bottom:8px;">💭 Update Profile Note</div>
-      <p class="modal-note">I-type ang bagong note mo sa ibabaw ng profile:</p>
+      <div class="modal-handle" style="margin-bottom:8px;">💭 Update Public Note</div>
+      <p class="modal-note">Lahat ng bisita sa website ay makikita ang note na ito:</p>
       <input id="noteInput" class="note-input" type="text" maxlength="65" placeholder="Hal. 4am rank grind • tara" />
+      <input id="pinInput" class="note-input" type="password" placeholder="Enter your PIN (default: ziro4am)" />
       <div class="modal-btns">
-        <button class="m-btn m-primary" type="button" onclick="saveNote()">Save Note</button>
+        <button class="m-btn m-primary" id="saveNoteBtn" type="button" onclick="saveNote()">Save for All</button>
         <button class="m-btn m-secondary" type="button" onclick="closeNoteModal()">Cancel</button>
       </div>
     </div>
@@ -1305,20 +1343,16 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="toast" id="toast">Updated</div>
 
   <script>
-    const NOTE_KEY = "cb_profile_note_v1";
+    const PIN_STORAGE_KEY = "cb_owner_pin_v1";
     const thoughtBubbleText = document.getElementById("thoughtBubbleText");
     const noteModal = document.getElementById("noteModal");
     const noteInput = document.getElementById("noteInput");
-
-    function loadSavedNote() {
-      const saved = localStorage.getItem(NOTE_KEY);
-      if (saved && saved.trim()) {
-        thoughtBubbleText.textContent = saved.trim();
-      }
-    }
+    const pinInput = document.getElementById("pinInput");
+    const saveNoteBtn = document.getElementById("saveNoteBtn");
 
     function openNoteModal() {
       noteInput.value = thoughtBubbleText.textContent;
+      pinInput.value = localStorage.getItem(PIN_STORAGE_KEY) || "";
       noteModal.classList.add("open");
       setTimeout(() => noteInput.focus(), 50);
     }
@@ -1327,20 +1361,43 @@ HTML_PAGE = r"""<!DOCTYPE html>
       noteModal.classList.remove("open");
     }
 
-    function saveNote() {
-      const val = noteInput.value.trim();
-      const finalText = val || "4am grind • tap to update note";
-      thoughtBubbleText.textContent = finalText;
-      localStorage.setItem(NOTE_KEY, finalText);
-      closeNoteModal();
-      showToast("Note updated");
+    async function saveNote() {
+      const note = noteInput.value.trim();
+      const pin = pinInput.value.trim();
+      if (!pin) {
+        showToast("Enter your PIN first");
+        pinInput.focus();
+        return;
+      }
+
+      saveNoteBtn.disabled = true;
+      saveNoteBtn.textContent = "Saving...";
+      try {
+        const res = await fetch("/note", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ note, pin })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || "Wrong PIN");
+          return;
+        }
+        thoughtBubbleText.textContent = data.note;
+        localStorage.setItem(PIN_STORAGE_KEY, pin);
+        closeNoteModal();
+        showToast("Public note updated for everyone");
+      } catch (err) {
+        showToast("Network error saving note");
+      } finally {
+        saveNoteBtn.disabled = false;
+        saveNoteBtn.textContent = "Save for All";
+      }
     }
 
     noteModal.addEventListener("click", (e) => {
       if (e.target === noteModal) closeNoteModal();
     });
-
-    loadSavedNote();
 
     const bgMusic = document.getElementById("bgMusic");
     const smoothWave = document.getElementById("smoothWave");
@@ -1787,9 +1844,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
 </html>
 """
 
+
 @app.route("/")
 def home():
-    return render_template_string(HTML_PAGE)
+    return render_template_string(HTML_PAGE, current_note=read_shared_note())
+
 
 if __name__ == "__main__":
     app.run(debug=True, host="127.0.0.1", port=5000)
