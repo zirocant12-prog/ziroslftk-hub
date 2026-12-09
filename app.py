@@ -13,13 +13,13 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #eaf0f6;
-      --glass-1: rgba(255, 255, 255, 0.74);
+      --bg-base: #0a0e17;
+      --glass-1: rgba(255, 255, 255, 0.78);
       --glass-2: rgba(255, 255, 255, 0.96);
-      --border-bright: rgba(255, 255, 255, 0.96);
+      --border-bright: rgba(255, 255, 255, 0.95);
       --ink-primary: #0a0e17;
-      --ink-secondary: #475569;
-      --ink-muted: #8695ab;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
       --accent-dark: #0a0e17;
       --accent-amber: #f59e0b;
       --accent-sky: #0ea5e9;
@@ -28,12 +28,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
       --online-color: #10b981;
       --offline-color: #94a3b8;
       --shadow-card:
-        0 16px 38px -16px rgba(10, 14, 23, 0.1),
-        0 4px 12px -2px rgba(10, 14, 23, 0.04),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
+        0 18px 40px -16px rgba(0, 0, 0, 0.35),
+        0 4px 14px -2px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
       --shadow-float:
-        0 26px 54px -14px rgba(10, 14, 23, 0.16),
-        0 10px 22px -6px rgba(10, 14, 23, 0.06),
+        0 26px 56px -14px rgba(0, 0, 0, 0.42),
+        0 10px 22px -6px rgba(0, 0, 0, 0.2),
         inset 0 1px 0 0 rgba(255, 255, 255, 1);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --spring-pop: cubic-bezier(0.22, 1.3, 0.36, 1);
@@ -58,80 +58,26 @@ HTML_PAGE = r"""<!DOCTYPE html>
       position: relative;
     }
 
-    .mesh-bg {
+    .profile-bg-photo {
       position: fixed;
       inset: 0;
       z-index: -3;
-      background:
-        radial-gradient(at 10% 8%, rgba(255, 255, 255, 0.97) 0px, transparent 55%),
-        radial-gradient(at 90% 14%, rgba(254, 243, 199, 0.68) 0px, transparent 55%),
-        radial-gradient(at 84% 86%, rgba(219, 234, 254, 0.85) 0px, transparent 55%),
-        radial-gradient(at 16% 85%, rgba(252, 231, 243, 0.62) 0px, transparent 55%),
-        linear-gradient(180deg, #f8fafc 0%, #e6edf6 100%);
+      background-image: url("/static/bg/kaneki.jpg");
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      transform: scale(1.03);
+      filter: contrast(1.06) saturate(0.88);
     }
 
-    .grid-overlay {
+    .profile-bg-scrim {
       position: fixed;
       inset: 0;
       z-index: -2;
       pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(10, 14, 23, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(10, 14, 23, 0.035) 1px, transparent 1px);
-      background-size: 26px 26px;
-      mask-image: radial-gradient(circle at 50% 24%, black 22%, transparent 82%);
-      -webkit-mask-image: radial-gradient(circle at 50% 24%, black 22%, transparent 82%);
-    }
-
-    .cloud {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(95px);
-      z-index: -1;
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    .cloud-1 {
-      width: 390px;
-      height: 390px;
-      top: -90px;
-      left: -80px;
-      background: rgba(255, 255, 255, 0.92);
-      animation: drift1 18s var(--ease-smooth) infinite alternate;
-    }
-
-    .cloud-2 {
-      width: 350px;
-      height: 350px;
-      top: 34%;
-      right: -95px;
-      background: rgba(253, 230, 138, 0.36);
-      animation: drift2 22s var(--ease-smooth) infinite alternate;
-    }
-
-    .cloud-3 {
-      width: 410px;
-      height: 410px;
-      bottom: -110px;
-      left: 8%;
-      background: rgba(191, 219, 254, 0.46);
-      animation: drift3 20s var(--ease-smooth) infinite alternate;
-    }
-
-    @keyframes drift1 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(44px, 34px, 0) scale(1.08); }
-    }
-
-    @keyframes drift2 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-40px, -32px, 0) scale(1.06); }
-    }
-
-    @keyframes drift3 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(34px, -40px, 0) scale(1.09); }
+      background:
+        radial-gradient(circle at 50% 18%, rgba(10, 14, 23, 0.28) 0%, rgba(10, 14, 23, 0.72) 78%),
+        linear-gradient(180deg, rgba(10, 14, 23, 0.26) 0%, rgba(10, 14, 23, 0.78) 100%);
     }
 
     .container {
@@ -141,12 +87,14 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
     .hero {
       position: relative;
-      background: var(--glass-1);
-      backdrop-filter: blur(34px) saturate(190%);
-      -webkit-backdrop-filter: blur(34px) saturate(190%);
+      background:
+        linear-gradient(180deg, rgba(10, 14, 23, 0.35) 0%, rgba(255, 255, 255, 0.84) 34%, rgba(255, 255, 255, 0.9) 100%),
+        url("/static/bg/kaneki.jpg") center 20% / cover no-repeat;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1.5px solid var(--border-bright);
       border-radius: 32px;
-      padding: 28px 20px 24px;
+      padding: 24px 20px 22px;
       text-align: center;
       box-shadow: var(--shadow-card);
       overflow: hidden;
@@ -155,34 +103,22 @@ HTML_PAGE = r"""<!DOCTYPE html>
       animation: cardRise 0.8s var(--spring-pop) forwards;
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(130deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.06) 48%, rgba(255,255,255,0.36) 100%);
-      pointer-events: none;
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 26px;
+      padding: 18px 16px 18px;
     }
-
-    .corner-mark {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: rgba(10, 14, 23, 0.22);
-      border-style: solid;
-      pointer-events: none;
-    }
-
-    .corner-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-top-left-radius: 5px; }
-    .corner-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-top-right-radius: 5px; }
-    .corner-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-bottom-left-radius: 5px; }
-    .corner-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-bottom-right-radius: 5px; }
 
     .top-pill {
-      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       background: var(--accent-dark);
       color: #ffffff;
@@ -190,8 +126,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 18px -6px rgba(10, 14, 23, 0.35);
+      margin-bottom: 12px;
     }
 
     .live-ring {
@@ -208,20 +143,92 @@ HTML_PAGE = r"""<!DOCTYPE html>
       50% { transform: scale(1.25); opacity: 0.65; }
     }
 
+    .thought-note-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .thought-bubble-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 280px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #0a0e17;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 22px -8px rgba(10, 14, 23, 0.45);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.35s var(--spring-pop), background 0.2s ease;
+    }
+
+    .thought-bubble-btn:hover {
+      transform: translate3d(0, -2px, 0) scale(1.02);
+      background: #141b2d;
+    }
+
+    .thought-bubble-btn:active {
+      transform: scale(0.96);
+    }
+
+    .thought-emote {
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .thought-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .thought-puffs {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      margin-top: 3px;
+      pointer-events: none;
+    }
+
+    .puff-big {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0a0e17;
+      border: 1.5px solid #ffffff;
+    }
+
+    .puff-small {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #0a0e17;
+      border: 1px solid #ffffff;
+    }
+
     .hero-avatar-ring {
       position: relative;
-      width: 98px;
-      height: 98px;
-      margin: 0 auto 14px;
+      width: 92px;
+      height: 92px;
+      margin: 2px auto 12px;
       border-radius: 50%;
       padding: 3.5px;
       background: var(--badge-grad);
-      box-shadow: 0 16px 32px -10px rgba(10, 14, 23, 0.28);
+      box-shadow: 0 14px 28px -10px rgba(10, 14, 23, 0.35);
       transition: transform 0.6s var(--spring-pop);
     }
 
     .hero:hover .hero-avatar-ring {
-      transform: scale(1.06) rotate(4deg);
+      transform: scale(1.05) rotate(3deg);
     }
 
     .hero-avatar-img {
@@ -235,196 +242,195 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     .hub-heading-row {
-      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .hub-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--ink-primary);
     }
 
     .verified-check {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       color: var(--accent-sky);
       flex-shrink: 0;
-      filter: drop-shadow(0 4px 10px rgba(14, 165, 233, 0.28));
     }
 
     .sub-handle {
-      position: relative;
-      margin-top: 4px;
+      margin-top: 3px;
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-secondary);
     }
 
     .bio {
-      position: relative;
-      margin: 8px auto 0;
-      max-width: 340px;
-      font-size: 12.5px;
-      line-height: 1.5;
+      margin: 7px auto 0;
+      max-width: 320px;
+      font-size: 12px;
+      line-height: 1.45;
       color: var(--ink-secondary);
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    .hero-btns {
-      position: relative;
+    .wave-bar-card {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: #0a0e17;
+      color: #ffffff;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 24px -10px rgba(10, 14, 23, 0.55);
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.3s var(--spring-pop);
     }
 
-    .sound-btn {
+    .wave-bar-card:active {
+      transform: scale(0.985);
+    }
+
+    .wave-track-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .wave-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .wave-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .wave-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .smooth-wave {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 10.5px 13px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      color: var(--ink-primary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.45s var(--spring-pop), background 0.25s ease, border-color 0.25s ease;
+      gap: 3px;
+      height: 20px;
+      flex-shrink: 0;
     }
 
-    .sound-btn:hover {
-      background: #ffffff;
-      transform: translate3d(0, -2.5px, 0);
-    }
-
-    .sound-btn:active {
-      transform: scale(0.96);
-    }
-
-    .sound-btn.is-off {
-      opacity: 0.72;
-    }
-
-    .wave-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2.2px;
-      height: 13px;
-    }
-
-    .wave-bar {
-      width: 2.8px;
-      height: 4px;
+    .smooth-bar {
+      width: 3px;
+      height: 5px;
       border-radius: 999px;
-      background: var(--accent-amber);
-      transition: height 0.2s ease, background 0.2s ease;
+      background: #ffffff;
+      transform-origin: center;
+      transition: height 0.25s var(--ease-smooth), opacity 0.25s ease;
     }
 
-    .wave-bar:nth-child(1) { height: 6px; }
-    .wave-bar:nth-child(2) { height: 11px; }
-    .wave-bar:nth-child(3) { height: 8px; }
-    .wave-bar:nth-child(4) { height: 12px; }
-
-    .sound-btn.playing .wave-bar {
-      animation: eqBounce 0.75s var(--ease-smooth) infinite alternate;
+    .smooth-wave.active .smooth-bar {
+      animation: ultraSmoothWave 1.15s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
-    .sound-btn.playing .wave-bar:nth-child(1) { animation-delay: 0s; }
-    .sound-btn.playing .wave-bar:nth-child(2) { animation-delay: 0.16s; }
-    .sound-btn.playing .wave-bar:nth-child(3) { animation-delay: 0.32s; }
-    .sound-btn.playing .wave-bar:nth-child(4) { animation-delay: 0.48s; }
-
-    .sound-btn.is-off .wave-bar {
-      height: 3px;
-      background: var(--ink-muted);
+    .smooth-wave.paused .smooth-bar {
+      height: 4px;
+      opacity: 0.45;
       animation: none;
     }
 
-    @keyframes eqBounce {
-      0% { height: 3px; }
-      100% { height: 13px; }
+    .smooth-bar:nth-child(1) { animation-delay: -0.0s; }
+    .smooth-bar:nth-child(2) { animation-delay: -0.14s; }
+    .smooth-bar:nth-child(3) { animation-delay: -0.28s; }
+    .smooth-bar:nth-child(4) { animation-delay: -0.42s; }
+    .smooth-bar:nth-child(5) { animation-delay: -0.56s; }
+    .smooth-bar:nth-child(6) { animation-delay: -0.42s; }
+    .smooth-bar:nth-child(7) { animation-delay: -0.28s; }
+    .smooth-bar:nth-child(8) { animation-delay: -0.14s; }
+
+    @keyframes ultraSmoothWave {
+      0% { height: 4px; }
+      50% { height: 14px; }
+      100% { height: 20px; }
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
     }
 
     .btn-dark {
-      position: relative;
-      overflow: hidden;
+      flex: 1;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 10.5px 15px;
-      border-radius: 16px;
+      justify-content: center;
+      padding: 10px 10px;
+      border-radius: 14px;
       background: var(--accent-dark);
       color: #ffffff;
       text-decoration: none;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       border: none;
       cursor: pointer;
-      box-shadow: 0 12px 24px -8px rgba(10, 14, 23, 0.34);
-      transition: transform 0.45s var(--spring-pop), box-shadow 0.4s ease, background 0.25s ease;
-    }
-
-    .btn-dark::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.65s var(--ease-smooth);
+      white-space: nowrap;
+      transition: transform 0.35s var(--spring-pop), background 0.2s ease;
     }
 
     .btn-dark:hover {
-      transform: translate3d(0, -2.5px, 0) scale(1.02);
-    }
-
-    .btn-dark:hover::after {
-      left: 140%;
-    }
-
-    .btn-dark:active {
-      transform: scale(0.96);
+      background: #141b2d;
+      transform: translate3d(0, -1.5px, 0);
     }
 
     .btn-light {
+      flex: 1;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 10.5px 13px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.98);
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(10, 14, 23, 0.08);
       color: var(--ink-primary);
       text-decoration: none;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.45s var(--spring-pop), background 0.25s ease;
+      white-space: nowrap;
+      transition: transform 0.35s var(--spring-pop), background 0.2s ease;
     }
 
     .btn-light:hover {
       background: #ffffff;
-      transform: translate3d(0, -2.5px, 0);
-    }
-
-    .btn-light:active {
-      transform: scale(0.96);
+      transform: translate3d(0, -1.5px, 0);
     }
 
     .controls {
-      margin: 18px 0 12px;
+      margin: 16px 0 12px;
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -446,7 +452,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ink-secondary);
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
     .pill-group {
@@ -460,8 +467,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.98);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--ink-primary);
     }
 
@@ -470,9 +476,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      color: #047857;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
     }
 
     .filter-row {
@@ -484,9 +490,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
       flex: 1;
       padding: 8px 8px;
       border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(14px);
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
@@ -496,13 +502,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: transform 0.38s var(--spring-pop), background 0.25s ease, color 0.25s ease;
-    }
-
-    .filter-btn:hover {
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--ink-primary);
-      transform: translate3d(0, -1.5px, 0);
+      transition: transform 0.35s var(--spring-pop), background 0.22s ease, color 0.22s ease;
     }
 
     .filter-btn.active {
@@ -526,8 +526,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
     .role-chip {
       padding: 6px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.8);
       font-family: inherit;
       font-size: 11px;
       font-weight: 700;
@@ -537,16 +537,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
       transition: transform 0.35s var(--spring-pop), background 0.22s ease, color 0.22s ease;
     }
 
-    .role-chip:hover {
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--ink-primary);
-      transform: translate3d(0, -1px, 0);
-    }
-
     .role-chip.active {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #92400e;
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #0a0e17;
     }
 
     .dot-sm {
@@ -573,37 +567,24 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
     .search-input {
       width: 100%;
-      padding: 11.5px 15px 11.5px 39px;
+      padding: 11px 15px 11px 39px;
       border-radius: 18px;
       border: 1.5px solid var(--border-bright);
-      background: var(--glass-1);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       color: var(--ink-primary);
       outline: none;
       box-shadow: var(--shadow-card);
-      transition: background 0.3s ease, box-shadow 0.4s var(--ease-smooth), border-color 0.3s ease;
-    }
-
-    .search-input::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .search-input:focus {
-      background: var(--glass-2);
-      border-color: #ffffff;
-      box-shadow: var(--shadow-float), 0 0 0 4px rgba(255, 255, 255, 0.55);
     }
 
     .cards {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       opacity: 1;
-      transform: translate3d(0, 0, 0);
       transition: opacity 0.22s var(--ease-smooth), transform 0.22s var(--ease-smooth);
     }
 
@@ -620,22 +601,16 @@ HTML_PAGE = r"""<!DOCTYPE html>
       justify-content: space-between;
       gap: 10px;
       padding: 12px 13px;
-      border-radius: 23px;
-      background: var(--glass-1);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
       border: 1.5px solid var(--border-bright);
       box-shadow: var(--shadow-card);
       overflow: hidden;
       opacity: 0;
       transform: translate3d(0, 18px, 0) scale(0.98);
-      transition:
-        transform 0.45s var(--spring-pop),
-        background 0.28s ease,
-        box-shadow 0.4s var(--ease-smooth),
-        border-color 0.28s ease,
-        opacity 0.28s var(--ease-smooth);
-      will-change: transform, opacity;
+      transition: transform 0.45s var(--spring-pop), background 0.25s ease;
     }
 
     .card.card-exit {
@@ -643,39 +618,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
       transform: translate3d(0, -8px, 0) scale(0.97) !important;
     }
 
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        320px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.88),
-        transparent 72%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-
     .card:hover {
-      background: var(--glass-2);
-      transform: translate3d(0, -3px, 0) scale(1.01);
-      box-shadow: var(--shadow-float);
-      border-color: #ffffff;
-    }
-
-    .card:hover::after {
-      opacity: 1;
-    }
-
-    .card:active {
-      transform: scale(0.988);
-      transition-duration: 0.1s;
+      background: rgba(255, 255, 255, 0.95);
+      transform: translate3d(0, -2px, 0);
     }
 
     .card-main {
-      position: relative;
-      z-index: 2;
       display: flex;
       align-items: center;
       gap: 11px;
@@ -687,23 +635,17 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
     .avatar-box {
       position: relative;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
-      transition: transform 0.45s var(--spring-pop);
-    }
-
-    .card:hover .avatar-box {
-      transform: scale(1.06) rotate(-3deg);
     }
 
     .avatar-ring {
       width: 100%;
       height: 100%;
-      border-radius: 17px;
+      border-radius: 16px;
       padding: 2px;
       background: var(--ig-grad);
-      box-shadow: 0 8px 18px -6px rgba(10, 14, 23, 0.16);
     }
 
     .avatar-ring.offline-ring {
@@ -713,7 +655,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     .avatar-img {
       width: 100%;
       height: 100%;
-      border-radius: 15px;
+      border-radius: 14px;
       object-fit: cover;
       border: 2px solid #ffffff;
       background: #ffffff;
@@ -724,18 +666,15 @@ HTML_PAGE = r"""<!DOCTYPE html>
       position: absolute;
       right: -3px;
       bottom: -3px;
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       border: 2px solid #ffffff;
       background: var(--online-color);
-      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
     }
 
     .status-badge.offline {
       background: var(--offline-color);
-      box-shadow: none;
     }
 
     .info {
@@ -788,21 +727,15 @@ HTML_PAGE = r"""<!DOCTYPE html>
       align-items: center;
       gap: 4px;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.35s var(--spring-pop), background 0.25s ease, color 0.25s ease;
-    }
-
-    .status-chip:hover {
-      transform: scale(1.04);
     }
 
     .status-chip.online {
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.16);
       color: #047857;
     }
 
     .status-chip.offline {
-      background: rgba(148, 163, 184, 0.2);
+      background: rgba(148, 163, 184, 0.22);
       color: #475569;
     }
 
@@ -811,8 +744,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-weight: 700;
       padding: 2.5px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.98);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--ink-secondary);
       white-space: nowrap;
     }
@@ -828,18 +760,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
       color: var(--ink-secondary);
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.3s var(--spring-pop), background 0.2s ease, color 0.2s ease;
-    }
-
-    .shift-chip:hover {
-      background: rgba(245, 158, 11, 0.16);
-      color: #92400e;
-      transform: scale(1.03);
     }
 
     .card-actions {
-      position: relative;
-      z-index: 2;
       display: flex;
       align-items: center;
       gap: 5px;
@@ -852,8 +775,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
       justify-content: center;
       padding: 7px 9px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(10, 14, 23, 0.08);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink-primary);
       text-decoration: none;
       font-family: inherit;
@@ -861,16 +784,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.38s var(--spring-pop), background 0.25s ease, color 0.25s ease;
-    }
-
-    .action-pill:hover {
-      background: #ffffff;
-      transform: translate3d(0, -1.5px, 0);
-    }
-
-    .action-pill:active {
-      transform: scale(0.94);
     }
 
     .follow-pill {
@@ -879,30 +792,17 @@ HTML_PAGE = r"""<!DOCTYPE html>
       gap: 3px;
       padding: 7px 10px;
       border-radius: 11px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #ffffff;
-      color: var(--ink-primary);
+      background: var(--accent-dark);
+      color: #ffffff;
       text-decoration: none;
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
-      transition: transform 0.38s var(--spring-pop), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .card:hover .follow-pill {
-      background: var(--accent-dark);
-      color: #ffffff;
-      border-color: var(--accent-dark);
     }
 
     .follow-pill svg {
-      width: 11.5px;
-      height: 11.5px;
-      transition: transform 0.35s var(--spring-pop);
-    }
-
-    .card:hover .follow-pill svg {
-      transform: translate(2px, -2px);
+      width: 11px;
+      height: 11px;
     }
 
     .empty {
@@ -910,14 +810,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
       text-align: center;
       padding: 32px 20px;
       border-radius: 24px;
-      background: var(--glass-1);
-      backdrop-filter: blur(22px);
-      border: 1.5px solid var(--border-bright);
+      background: rgba(255, 255, 255, 0.86);
       color: var(--ink-secondary);
       font-size: 13px;
       font-weight: 500;
       opacity: 0;
-      transition: opacity 0.25s var(--ease-smooth);
     }
 
     .empty.visible {
@@ -928,16 +825,15 @@ HTML_PAGE = r"""<!DOCTYPE html>
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(10, 14, 23, 0.38);
+      background: rgba(10, 14, 23, 0.45);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s var(--ease-smooth);
+      transition: opacity 0.25s var(--ease-smooth);
     }
 
     .modal-backdrop.open {
@@ -950,19 +846,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
       max-width: 370px;
       max-height: 88vh;
       overflow-y: auto;
-      border-radius: 30px;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(36px) saturate(190%);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.98);
       border: 1.5px solid #ffffff;
-      box-shadow: 0 30px 65px -15px rgba(10, 14, 23, 0.28);
-      padding: 22px 18px 20px;
+      box-shadow: 0 30px 65px -15px rgba(10, 14, 23, 0.35);
+      padding: 20px 18px;
       text-align: center;
-      transform: translate3d(0, 22px, 0) scale(0.94);
-      transition: transform 0.45s var(--spring-pop);
-    }
-
-    .modal-backdrop.open .modal-card {
-      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .modal-head {
@@ -970,33 +859,46 @@ HTML_PAGE = r"""<!DOCTYPE html>
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-pic {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
       object-fit: cover;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(10, 14, 23, 0.12);
     }
 
     .modal-handle {
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(10, 14, 23, 0.14);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .note-input:focus {
+      border-color: var(--accent-dark);
     }
 
     .qr-box {
       margin: 0 auto 12px;
-      width: 206px;
-      height: 206px;
-      padding: 13px;
-      border-radius: 22px;
+      width: 200px;
+      height: 200px;
+      padding: 12px;
+      border-radius: 20px;
       background: #ffffff;
       border: 1px solid rgba(10, 14, 23, 0.08);
-      box-shadow: 0 10px 24px -10px rgba(10, 14, 23, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1005,7 +907,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     .qr-box svg {
       width: 100%;
       height: 100%;
-      display: block;
     }
 
     .modal-note {
@@ -1018,7 +919,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     .platform-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       text-align: left;
       margin-bottom: 14px;
     }
@@ -1028,10 +929,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 12px;
-      border-radius: 18px;
-      background: rgba(241, 245, 249, 0.85);
-      border: 1px solid rgba(10, 14, 23, 0.07);
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(241, 245, 249, 0.9);
     }
 
     .plat-left {
@@ -1042,9 +942,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     .plat-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1057,10 +957,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     .plat-name {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--ink-secondary);
     }
 
@@ -1068,9 +967,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-size: 13px;
       font-weight: 800;
       color: var(--ink-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .plat-sub {
@@ -1083,7 +979,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
       display: flex;
       align-items: center;
       gap: 5px;
-      flex-shrink: 0;
     }
 
     .mini-act {
@@ -1097,22 +992,15 @@ HTML_PAGE = r"""<!DOCTYPE html>
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.25s var(--spring-pop);
-    }
-
-    .mini-act:active {
-      transform: scale(0.93);
     }
 
     .modal-btns {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
     }
 
     .m-btn {
       flex: 1;
-      min-width: 96px;
       padding: 10.5px 12px;
       border-radius: 14px;
       font-family: inherit;
@@ -1124,11 +1012,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
       align-items: center;
       justify-content: center;
       border: none;
-      transition: transform 0.35s var(--spring-pop);
-    }
-
-    .m-btn:active {
-      transform: scale(0.95);
     }
 
     .m-primary {
@@ -1137,7 +1020,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     .m-secondary {
-      background: rgba(10, 14, 23, 0.07);
+      background: rgba(10, 14, 23, 0.08);
       color: var(--ink-primary);
     }
 
@@ -1146,16 +1029,15 @@ HTML_PAGE = r"""<!DOCTYPE html>
       bottom: 24px;
       left: 50%;
       transform: translate3d(-50%, 70px, 0);
-      padding: 10.5px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
-      background: rgba(10, 14, 23, 0.95);
+      background: #0a0e17;
       color: #ffffff;
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 14px 32px rgba(10, 14, 23, 0.24);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.45s var(--spring-pop), opacity 0.28s ease;
+      transition: transform 0.4s var(--spring-pop), opacity 0.25s ease;
       z-index: 95;
     }
 
@@ -1165,10 +1047,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     .foot {
-      margin-top: 30px;
+      margin-top: 28px;
       text-align: center;
       font-size: 12px;
-      color: var(--ink-muted);
+      color: rgba(255, 255, 255, 0.72);
     }
 
     @keyframes cardRise {
@@ -1177,79 +1059,84 @@ HTML_PAGE = r"""<!DOCTYPE html>
         transform: translate3d(0, 0, 0) scale(1);
       }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
   </style>
 </head>
 <body>
   <audio id="bgMusic" src="/static/audio/4am.mp3" autoplay loop preload="auto" style="display:none;"></audio>
-  <div class="mesh-bg"></div>
-  <div class="grid-overlay"></div>
-  <div class="cloud cloud-1"></div>
-  <div class="cloud cloud-2"></div>
-  <div class="cloud cloud-3"></div>
+  <div class="profile-bg-photo" aria-hidden="true"></div>
+  <div class="profile-bg-scrim" aria-hidden="true"></div>
 
   <main class="container">
     <section class="hero">
-      <span class="corner-mark corner-tl"></span>
-      <span class="corner-mark corner-tr"></span>
-      <span class="corner-mark corner-bl"></span>
-      <span class="corner-mark corner-br"></span>
+      <div class="hero-inner">
+        <div class="top-pill">
+          <span class="live-ring"></span>
+          <span>Constructions Boys</span>
+        </div>
 
-      <div class="top-pill">
-        <span class="live-ring"></span>
-        <span>Constructions Boys</span>
-      </div>
+        <div class="thought-note-wrap">
+          <button
+            class="thought-bubble-btn"
+            id="thoughtBubbleBtn"
+            type="button"
+            title="Tap to update your note"
+            onclick="openNoteModal()"
+          >
+            <span class="thought-emote" aria-hidden="true">💭</span>
+            <span class="thought-text" id="thoughtBubbleText">4am grind • tap to update note</span>
+          </button>
+          <div class="thought-puffs" aria-hidden="true">
+            <span class="puff-big"></span>
+            <span class="puff-small"></span>
+          </div>
+        </div>
 
-      <div class="hero-avatar-ring">
-        <img
-          class="hero-avatar-img"
-          src="/static/avatars/ziro.jpg"
-          alt="Constructions Boys"
-          onerror="this.src='https://ui-avatars.com/api/?name=CB&background=0a0e17&color=ffffff&bold=true'"
-        />
-      </div>
+        <div class="hero-avatar-ring">
+          <img
+            class="hero-avatar-img"
+            src="/static/avatars/ziro.jpg"
+            alt="Constructions Boys"
+            onerror="this.src='https://ui-avatars.com/api/?name=CB&background=0a0e17&color=ffffff&bold=true'"
+          />
+        </div>
 
-      <div class="hub-heading-row">
-        <h1 class="hub-title">Constructions Boys</h1>
-        <svg class="verified-check" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
-          <path d="M12 2L14.8 4.2L18.3 3.9L19.6 7.2L22.5 9.2L21.5 12.6L22.5 16L19.6 18L18.3 21.3L14.8 21L12 23.2L9.2 21L5.7 21.3L4.4 18L1.5 16L2.5 12.6L1.5 9.2L4.4 7.2L5.7 3.9L9.2 4.2L12 2ZM10.4 16.2L17.1 9.5L15.7 8.1L10.4 13.4L8.3 11.3L6.9 12.7L10.4 16.2Z"/>
-        </svg>
-      </div>
+        <div class="hub-heading-row">
+          <h1 class="hub-title">Constructions Boys</h1>
+          <svg class="verified-check" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
+            <path d="M12 2L14.8 4.2L18.3 3.9L19.6 7.2L22.5 9.2L21.5 12.6L22.5 16L19.6 18L18.3 21.3L14.8 21L12 23.2L9.2 21L5.7 21.3L4.4 18L1.5 16L2.5 12.6L1.5 9.2L4.4 7.2L5.7 3.9L9.2 4.2L12 2ZM10.4 16.2L17.1 9.5L15.7 8.1L10.4 13.4L8.3 11.3L6.9 12.7L10.4 16.2Z"/>
+          </svg>
+        </div>
 
-      <div class="sub-handle">Lead: @ziroslftk • Heavy Crew</div>
+        <div class="sub-handle">Lead: @ziroslftk • Heavy Crew</div>
 
-      <p class="bio">
-        Direct IG DM./social info Create ZJ.
-      </p>
+        <p class="bio">
+          Direct IG DM / social info • Create ZJ
+        </p>
 
-      <div class="hero-btns">
-        <button class="btn-dark" type="button" onclick="openZiroInfo()">
-          Info
-        </button>
-        <button class="sound-btn playing" id="soundBtn" type="button" aria-pressed="true" onclick="toggleSound()">
-          <span class="wave-bars" aria-hidden="true">
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-          </span>
-          <span id="soundLabel">Sound On</span>
-        </button>
-        <a class="btn-light" href="https://ig.me/m/ziroslftk" target="_blank" rel="noopener noreferrer">
-          IG DM
-        </a>
-        <button class="btn-light" type="button" onclick="openIgAction({ handle: '@ziroslftk', username: 'ziroslftk', avatar: '/static/avatars/ziro.jpg', fallback: 'https://ui-avatars.com/api/?name=ZL&background=0a0e17&color=ffffff&bold=true', url: 'https://www.instagram.com/ziroslftk?gwpx=Y3hmMzA0aTdrcHFy' })">
-          Call
-        </button>
-        <a class="btn-light" href="https://www.instagram.com/ziroslftk?gwpx=Y3hmMzA0aTdrcHFy" target="_blank" rel="noopener noreferrer">
-          IG
-        </a>
+        <div class="wave-bar-card" id="waveCard" role="button" tabindex="0" onclick="toggleAudio()">
+          <div class="wave-track-meta">
+            <span class="wave-dot"></span>
+            <span class="wave-title">4 am</span>
+            <span class="wave-sub" id="waveStatusLabel">Playing • Tap to pause</span>
+          </div>
+          <div class="smooth-wave active" id="smoothWave" aria-hidden="true">
+            <span class="smooth-bar"></span>
+            <span class="smooth-bar"></span>
+            <span class="smooth-bar"></span>
+            <span class="smooth-bar"></span>
+            <span class="smooth-bar"></span>
+            <span class="smooth-bar"></span>
+            <span class="smooth-bar"></span>
+            <span class="smooth-bar"></span>
+          </div>
+        </div>
+
+        <div class="hero-btns">
+          <button class="btn-dark" type="button" onclick="openZiroInfo()">Info</button>
+          <a class="btn-light" href="https://ig.me/m/ziroslftk" target="_blank" rel="noopener noreferrer">IG DM</a>
+          <button class="btn-light" type="button" onclick="openIgAction({ handle: '@ziroslftk', username: 'ziroslftk', avatar: '/static/avatars/ziro.jpg', fallback: 'https://ui-avatars.com/api/?name=ZL&background=0a0e17&color=ffffff&bold=true', url: 'https://www.instagram.com/ziroslftk?gwpx=Y3hmMzA0aTdrcHFy' })">Call</button>
+          <a class="btn-light" href="https://www.instagram.com/ziroslftk?gwpx=Y3hmMzA0aTdrcHFy" target="_blank" rel="noopener noreferrer">IG</a>
+        </div>
       </div>
     </section>
 
@@ -1297,6 +1184,19 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <footer class="foot">Constructions Boys • @ziroslftk</footer>
   </main>
 
+  <!-- Note Editor Modal -->
+  <div class="modal-backdrop" id="noteModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-handle" style="margin-bottom:8px;">💭 Update Profile Note</div>
+      <p class="modal-note">I-type ang bagong note mo sa ibabaw ng profile:</p>
+      <input id="noteInput" class="note-input" type="text" maxlength="65" placeholder="Hal. 4am rank grind • tara" />
+      <div class="modal-btns">
+        <button class="m-btn m-primary" type="button" onclick="saveNote()">Save Note</button>
+        <button class="m-btn m-secondary" type="button" onclick="closeNoteModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Ziro Platforms & Games Modal -->
   <div class="modal-backdrop" id="ziroInfoModal" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -1306,15 +1206,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </div>
 
       <div class="platform-list">
-        <!-- Mobile Legends -->
         <div class="plat-item">
           <div class="plat-left">
-            <span class="plat-logo" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 20 7 20 17 12 22 4 17 4 7"></polygon>
-                <path d="M9 12l2 2 4-4"></path>
-              </svg>
-            </span>
+            <span class="plat-logo" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">ML</span>
             <div class="plat-meta">
               <div class="plat-name">Mobile Legends</div>
               <div class="plat-val">xing du</div>
@@ -1327,14 +1221,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- TikTok -->
         <div class="plat-item">
           <div class="plat-left">
-            <span class="plat-logo" style="background:#0a0e17;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-              </svg>
-            </span>
+            <span class="plat-logo" style="background:#0a0e17;">TT</span>
             <div class="plat-meta">
               <div class="plat-name">TikTok</div>
               <div class="plat-val">@casstheycntrn</div>
@@ -1346,14 +1235,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- Discord -->
         <div class="plat-item">
           <div class="plat-left">
-            <span class="plat-logo" style="background:#5865f2;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
-              </svg>
-            </span>
+            <span class="plat-logo" style="background:#5865f2;">DC</span>
             <div class="plat-meta">
               <div class="plat-name">Discord</div>
               <div class="plat-val">ziroslf</div>
@@ -1364,15 +1248,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- Roblox -->
         <div class="plat-item">
           <div class="plat-left">
-            <span class="plat-logo" style="background:linear-gradient(135deg,#111827,#374151);">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="2" transform="rotate(12 12 12)"></rect>
-                <rect x="10" y="10" width="4" height="4" transform="rotate(12 12 12)" fill="currentColor"></rect>
-              </svg>
-            </span>
+            <span class="plat-logo" style="background:linear-gradient(135deg,#111827,#374151);">RB</span>
             <div class="plat-meta">
               <div class="plat-name">Roblox</div>
               <div class="plat-val">yataki20</div>
@@ -1397,12 +1275,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <img class="modal-pic" id="actionPic" src="" alt="" />
         <div class="modal-handle" id="actionHandle">@handle</div>
       </div>
-      <p class="modal-note">
-        Open IG DM to message or start a call inside Instagram, or open their profile directly.
-      </p>
+      <p class="modal-note">Open IG DM to message or call inside Instagram, or view profile.</p>
       <div class="modal-btns">
         <a class="m-btn m-primary" id="actionDmLink" href="#" target="_blank" rel="noopener noreferrer">IG DM</a>
-        <a class="m-btn m-secondary" id="actionProfileLink" href="#" target="_blank" rel="noopener noreferrer">Open IG</a>
+        <a class="m-btn m-secondary" id="actionProfileLink" href="#" target="_blank" rel="noopener noreferrer">IG</a>
       </div>
       <div style="margin-top:8px;">
         <button class="m-btn m-secondary" style="width:100%;" type="button" onclick="closeIgAction()">Close</button>
@@ -1420,7 +1296,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <div class="qr-box" id="qrBox"></div>
       <p class="modal-note">Scan this QR code to open the Instagram profile.</p>
       <div class="modal-btns">
-        <a class="m-btn m-primary" id="modalIgLink" href="#" target="_blank" rel="noopener noreferrer">Open IG</a>
+        <a class="m-btn m-primary" id="modalIgLink" href="#" target="_blank" rel="noopener noreferrer">IG</a>
         <button class="m-btn m-secondary" type="button" onclick="closeQr()">Close</button>
       </div>
     </div>
@@ -1429,64 +1305,94 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="toast" id="toast">Updated</div>
 
   <script>
-    const bgMusic = document.getElementById("bgMusic");
-    const soundBtn = document.getElementById("soundBtn");
-    const soundLabel = document.getElementById("soundLabel");
-    let soundWantedOn = true;
+    const NOTE_KEY = "cb_profile_note_v1";
+    const thoughtBubbleText = document.getElementById("thoughtBubbleText");
+    const noteModal = document.getElementById("noteModal");
+    const noteInput = document.getElementById("noteInput");
 
-    function syncSoundUi(isPlaying) {
-      if (!soundBtn || !soundLabel) return;
-      soundBtn.classList.toggle("playing", isPlaying);
-      soundBtn.classList.toggle("is-off", !soundWantedOn);
-      soundBtn.setAttribute("aria-pressed", String(soundWantedOn));
-      soundLabel.textContent = soundWantedOn ? "Sound On" : "Sound Off";
+    function loadSavedNote() {
+      const saved = localStorage.getItem(NOTE_KEY);
+      if (saved && saved.trim()) {
+        thoughtBubbleText.textContent = saved.trim();
+      }
+    }
+
+    function openNoteModal() {
+      noteInput.value = thoughtBubbleText.textContent;
+      noteModal.classList.add("open");
+      setTimeout(() => noteInput.focus(), 50);
+    }
+
+    function closeNoteModal() {
+      noteModal.classList.remove("open");
+    }
+
+    function saveNote() {
+      const val = noteInput.value.trim();
+      const finalText = val || "4am grind • tap to update note";
+      thoughtBubbleText.textContent = finalText;
+      localStorage.setItem(NOTE_KEY, finalText);
+      closeNoteModal();
+      showToast("Note updated");
+    }
+
+    noteModal.addEventListener("click", (e) => {
+      if (e.target === noteModal) closeNoteModal();
+    });
+
+    loadSavedNote();
+
+    const bgMusic = document.getElementById("bgMusic");
+    const smoothWave = document.getElementById("smoothWave");
+    const waveStatusLabel = document.getElementById("waveStatusLabel");
+    let wantsPlay = true;
+
+    function updateWaveState(isPlaying) {
+      if (!smoothWave || !waveStatusLabel) return;
+      smoothWave.classList.toggle("active", isPlaying);
+      smoothWave.classList.toggle("paused", !isPlaying);
+      waveStatusLabel.textContent = isPlaying
+        ? "Playing • Tap to pause"
+        : (wantsPlay ? "Tap anywhere to play" : "Paused • Tap to play");
     }
 
     function attemptAutoplay() {
-      if (!bgMusic || !soundWantedOn) return;
+      if (!bgMusic || !wantsPlay) return;
       bgMusic.play()
-        .then(() => syncSoundUi(true))
-        .catch(() => syncSoundUi(false));
+        .then(() => updateWaveState(true))
+        .catch(() => updateWaveState(false));
     }
 
-    function toggleSound() {
+    function toggleAudio() {
       if (!bgMusic) return;
-      if (soundWantedOn && !bgMusic.paused) {
-        soundWantedOn = false;
+      if (!bgMusic.paused) {
+        wantsPlay = false;
         bgMusic.pause();
-        syncSoundUi(false);
+        updateWaveState(false);
       } else {
-        soundWantedOn = true;
+        wantsPlay = true;
         bgMusic.play()
-          .then(() => syncSoundUi(true))
-          .catch(() => syncSoundUi(false));
+          .then(() => updateWaveState(true))
+          .catch(() => updateWaveState(false));
       }
     }
 
     if (bgMusic) {
-      bgMusic.addEventListener("play", () => syncSoundUi(soundWantedOn));
-      bgMusic.addEventListener("pause", () => {
-        if (soundWantedOn) syncSoundUi(false);
-      });
+      bgMusic.addEventListener("play", () => updateWaveState(true));
+      bgMusic.addEventListener("pause", () => updateWaveState(false));
     }
 
     window.addEventListener("DOMContentLoaded", attemptAutoplay);
     window.addEventListener("load", attemptAutoplay);
     ["pointerdown", "keydown", "touchstart", "scroll"].forEach((ev) => {
       window.addEventListener(ev, () => {
-        if (soundWantedOn && bgMusic && bgMusic.paused) {
-          bgMusic.play().then(() => syncSoundUi(true)).catch(() => {});
+        if (wantsPlay && bgMusic && bgMusic.paused) {
+          bgMusic.play().then(() => updateWaveState(true)).catch(() => {});
         }
       }, { once: true, passive: true });
     });
 
-    const shiftStates = [
-      "On shift",
-      "Active",
-      "Standby",
-      "Off shift"
-    ];
-
+    const shiftStates = ["On shift", "Active", "Standby", "Off shift"];
     const nowMs = Date.now();
 
     const accounts = [
@@ -1604,7 +1510,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     function buildQrSvg(text, color = "#0a0e17") {
       const size = 21;
       const matrix = Array.from({ length: size }, () => Array(size).fill(false));
-
       function drawFinder(r0, c0) {
         for (let r = 0; r < 7; r++) {
           for (let c = 0; c < 7; c++) {
@@ -1614,22 +1519,18 @@ HTML_PAGE = r"""<!DOCTYPE html>
           }
         }
       }
-
       drawFinder(0, 0);
       drawFinder(0, size - 7);
       drawFinder(size - 7, 0);
-
       for (let i = 8; i < size - 8; i++) {
         matrix[6][i] = i % 2 === 0;
         matrix[i][6] = i % 2 === 0;
       }
-
       let hash = 2166136261;
       for (let i = 0; i < text.length; i++) {
         hash ^= text.charCodeAt(i);
         hash = Math.imul(hash, 16777619);
       }
-
       let bitIndex = 0;
       for (let r = 0; r < size; r++) {
         for (let c = 0; c < size; c++) {
@@ -1638,13 +1539,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
           const inBottomLeft = r >= size - 8 && c < 8;
           const onTiming = r === 6 || c === 6;
           if (inTopLeft || inTopRight || inBottomLeft || onTiming) continue;
-
           const mix = hash ^ Math.imul(r + 1, 73856093) ^ Math.imul(c + 1, 19349663) ^ bitIndex;
           matrix[r][c] = ((mix >>> (bitIndex % 16)) & 1) === 1;
           bitIndex++;
         }
       }
-
       let rects = "";
       for (let r = 0; r < size; r++) {
         for (let c = 0; c < size; c++) {
@@ -1656,13 +1555,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
       return `<svg viewBox="0 0 ${size} ${size}" shape-rendering="geometricPrecision">${rects}</svg>`;
     }
 
-    function openZiroInfo() {
-      ziroInfoModal.classList.add("open");
-    }
-
-    function closeZiroInfo() {
-      ziroInfoModal.classList.remove("open");
-    }
+    function openZiroInfo() { ziroInfoModal.classList.add("open"); }
+    function closeZiroInfo() { ziroInfoModal.classList.remove("open"); }
 
     function openIgAction(item) {
       actionPic.src = item.avatar;
@@ -1673,9 +1567,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       igActionModal.classList.add("open");
     }
 
-    function closeIgAction() {
-      igActionModal.classList.remove("open");
-    }
+    function closeIgAction() { igActionModal.classList.remove("open"); }
 
     function openQr(item) {
       modalPic.src = item.avatar;
@@ -1686,24 +1578,15 @@ HTML_PAGE = r"""<!DOCTYPE html>
       qrModal.classList.add("open");
     }
 
-    function closeQr() {
-      qrModal.classList.remove("open");
-    }
+    function closeQr() { qrModal.classList.remove("open"); }
 
-    ziroInfoModal.addEventListener("click", (e) => {
-      if (e.target === ziroInfoModal) closeZiroInfo();
-    });
-
-    igActionModal.addEventListener("click", (e) => {
-      if (e.target === igActionModal) closeIgAction();
-    });
-
-    qrModal.addEventListener("click", (e) => {
-      if (e.target === qrModal) closeQr();
-    });
+    ziroInfoModal.addEventListener("click", (e) => { if (e.target === ziroInfoModal) closeZiroInfo(); });
+    igActionModal.addEventListener("click", (e) => { if (e.target === igActionModal) closeIgAction(); });
+    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQr(); });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        closeNoteModal();
         closeZiroInfo();
         closeIgAction();
         closeQr();
@@ -1720,17 +1603,14 @@ HTML_PAGE = r"""<!DOCTYPE html>
     function cycleShift(idx) {
       accounts[idx].shiftIndex = (accounts[idx].shiftIndex + 1) % shiftStates.length;
       accounts[idx].lastUpdated = Date.now();
-      const stateName = shiftStates[accounts[idx].shiftIndex];
-      showToast(`${accounts[idx].handle} • ${stateName} • Just now`);
+      showToast(`${accounts[idx].handle} • ${shiftStates[accounts[idx].shiftIndex]} • Just now`);
       renderNow(false);
     }
 
     function refreshShiftLabelsInPlace() {
       document.querySelectorAll(".shift-chip[data-idx]").forEach((btn) => {
         const idx = Number(btn.dataset.idx);
-        if (accounts[idx]) {
-          btn.textContent = getShiftLabel(accounts[idx]);
-        }
+        if (accounts[idx]) btn.textContent = getShiftLabel(accounts[idx]);
       });
     }
 
@@ -1809,21 +1689,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
                 ${item.verified ? checkSvg : ""}
               </div>
               <div class="meta-line">
-                <button
-                  class="status-chip ${isOnline ? "online" : "offline"}"
-                  type="button"
-                  title="Toggle Online/Offline"
-                >
+                <button class="status-chip ${isOnline ? "online" : "offline"}" type="button">
                   <span class="dot-sm" style="background:${isOnline ? "#10b981" : "#94a3b8"};"></span>
                   ${isOnline ? "Online" : "Offline"}
                 </button>
                 <span class="vibe-tag">${item.vibe}</span>
-                <button
-                  class="shift-chip"
-                  data-idx="${item._idx}"
-                  type="button"
-                  title="Cycle shift note"
-                >${shiftLabel}</button>
+                <button class="shift-chip" data-idx="${item._idx}" type="button">${shiftLabel}</button>
               </div>
             </div>
           </a>
@@ -1870,12 +1741,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
         card.querySelector(".qr-btn").addEventListener("click", (e) => {
           e.stopPropagation();
           openQr(item);
-        });
-
-        card.addEventListener("pointermove", (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
         });
 
         cardsList.appendChild(card);
