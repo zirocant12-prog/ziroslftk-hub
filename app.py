@@ -284,6 +284,75 @@ HTML_PAGE = r"""<!DOCTYPE html>
       margin-top: 18px;
     }
 
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10.5px 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.45s var(--spring-pop), background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sound-btn:hover {
+      background: #ffffff;
+      transform: translate3d(0, -2.5px, 0);
+    }
+
+    .sound-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sound-btn.is-off {
+      opacity: 0.72;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.2px;
+      height: 13px;
+    }
+
+    .wave-bar {
+      width: 2.8px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent-amber);
+      transition: height 0.2s ease, background 0.2s ease;
+    }
+
+    .wave-bar:nth-child(1) { height: 6px; }
+    .wave-bar:nth-child(2) { height: 11px; }
+    .wave-bar:nth-child(3) { height: 8px; }
+    .wave-bar:nth-child(4) { height: 12px; }
+
+    .sound-btn.playing .wave-bar {
+      animation: eqBounce 0.75s var(--ease-smooth) infinite alternate;
+    }
+
+    .sound-btn.playing .wave-bar:nth-child(1) { animation-delay: 0s; }
+    .sound-btn.playing .wave-bar:nth-child(2) { animation-delay: 0.16s; }
+    .sound-btn.playing .wave-bar:nth-child(3) { animation-delay: 0.32s; }
+    .sound-btn.playing .wave-bar:nth-child(4) { animation-delay: 0.48s; }
+
+    .sound-btn.is-off .wave-bar {
+      height: 3px;
+      background: var(--ink-muted);
+      animation: none;
+    }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 13px; }
+    }
+
     .btn-dark {
       position: relative;
       overflow: hidden;
@@ -1163,6 +1232,15 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <button class="btn-dark" type="button" onclick="openZiroInfo()">
           Info
         </button>
+        <button class="sound-btn playing" id="soundBtn" type="button" aria-pressed="true" onclick="toggleSound()">
+          <span class="wave-bars" aria-hidden="true">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </span>
+          <span id="soundLabel">Sound On</span>
+        </button>
         <a class="btn-light" href="https://ig.me/m/ziroslftk" target="_blank" rel="noopener noreferrer">
           IG DM
         </a>
@@ -1352,16 +1430,52 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
   <script>
     const bgMusic = document.getElementById("bgMusic");
-    function attemptAutoplay() {
-      if (!bgMusic) return;
-      bgMusic.play().catch(() => {});
+    const soundBtn = document.getElementById("soundBtn");
+    const soundLabel = document.getElementById("soundLabel");
+    let soundWantedOn = true;
+
+    function syncSoundUi(isPlaying) {
+      if (!soundBtn || !soundLabel) return;
+      soundBtn.classList.toggle("playing", isPlaying);
+      soundBtn.classList.toggle("is-off", !soundWantedOn);
+      soundBtn.setAttribute("aria-pressed", String(soundWantedOn));
+      soundLabel.textContent = soundWantedOn ? "Sound On" : "Sound Off";
     }
+
+    function attemptAutoplay() {
+      if (!bgMusic || !soundWantedOn) return;
+      bgMusic.play()
+        .then(() => syncSoundUi(true))
+        .catch(() => syncSoundUi(false));
+    }
+
+    function toggleSound() {
+      if (!bgMusic) return;
+      if (soundWantedOn && !bgMusic.paused) {
+        soundWantedOn = false;
+        bgMusic.pause();
+        syncSoundUi(false);
+      } else {
+        soundWantedOn = true;
+        bgMusic.play()
+          .then(() => syncSoundUi(true))
+          .catch(() => syncSoundUi(false));
+      }
+    }
+
+    if (bgMusic) {
+      bgMusic.addEventListener("play", () => syncSoundUi(soundWantedOn));
+      bgMusic.addEventListener("pause", () => {
+        if (soundWantedOn) syncSoundUi(false);
+      });
+    }
+
     window.addEventListener("DOMContentLoaded", attemptAutoplay);
     window.addEventListener("load", attemptAutoplay);
     ["pointerdown", "keydown", "touchstart", "scroll"].forEach((ev) => {
       window.addEventListener(ev, () => {
-        if (bgMusic && bgMusic.paused) {
-          bgMusic.play().catch(() => {});
+        if (soundWantedOn && bgMusic && bgMusic.paused) {
+          bgMusic.play().then(() => syncSoundUi(true)).catch(() => {});
         }
       }, { once: true, passive: true });
     });
