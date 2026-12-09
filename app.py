@@ -1118,6 +1118,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   </style>
 </head>
 <body>
+  <audio id="bgMusic" src="/static/audio/4am.mp3" autoplay loop preload="auto" style="display:none;"></audio>
   <div class="mesh-bg"></div>
   <div class="grid-overlay"></div>
   <div class="cloud cloud-1"></div>
@@ -1350,6 +1351,21 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="toast" id="toast">Updated</div>
 
   <script>
+    const bgMusic = document.getElementById("bgMusic");
+    function attemptAutoplay() {
+      if (!bgMusic) return;
+      bgMusic.play().catch(() => {});
+    }
+    window.addEventListener("DOMContentLoaded", attemptAutoplay);
+    window.addEventListener("load", attemptAutoplay);
+    ["pointerdown", "keydown", "touchstart", "scroll"].forEach((ev) => {
+      window.addEventListener(ev, () => {
+        if (bgMusic && bgMusic.paused) {
+          bgMusic.play().catch(() => {});
+        }
+      }, { once: true, passive: true });
+    });
+
     const shiftStates = [
       "On shift",
       "Active",
